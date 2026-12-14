@@ -17,10 +17,13 @@ An Anki add-on that allows you to skip cards you don't want to review at that mo
 
 ## Git, Review & Verification Policy
 
-<!-- control-center:fragment id="git-and-review" version="3" -->
+<!-- control-center:fragment id="git-and-review" version="4" -->
 - **Branching**: Work on Conventional Branches (`feat/...`, `fix/...`, `chore/...`, or an exact user-supplied name).
 - **Merging**: **Never merge to the default branch until the user explicitly approves.** Local CLI merges use `git merge --no-ff` (never squash) with commit message `merge: <what landed>`, a short body, and a `Co-authored-by: tash-agentic <tash-agentic@users.noreply.github.com>` trailer. GitHub UI or `gh pr merge` merges are exempt from the trailer because GitHub composes the commit message.
 - **Verify live PR status before citing unmerged PRs**: Always check live GitHub state (`gh pr view <N> --json state,mergedAt` or `gh pr list --state open`, per the `verify-pr-status` skill) on the current turn before mentioning any PR as open, pending, or unmerged—users merge PRs between turns, so cached memory causes false "merge PR #X" prompts.
+- **PR merge vs. verify recommendation**: Whenever opening or reporting a PR, output **strictly one** decisive recommendation plus a 1-line why—preventing ambiguity over when extra verification is needed:
+  - **`Ready to merge (skip extra verification)`** — ONLY when all 3 hold: (1) diff touches only low-risk non-runtime files (Markdown docs, skills, `README.md`, comments, or adding a simple test check—no runtime code, hooks, `.github/workflows/`, or dependencies); (2) local checks (`scripts/verify.py` / repo tests) and GitHub CI are already green on the final commit; (3) no edits occurred after the last passing check and no unverified device/OS behavior is involved.
+  - **`Verify before merging`** (`Run /verifier` or `Test manually on <target>`) — whenever ANY of these hold: (1) touches runtime code (`src/`, `tools/`, add-on JS/HTML/SCSS/Python), CLI/sync logic, auto-merge gates, hooks, `.github/workflows/`, or dependencies; (2) spans multiple modules/subsystems or fixes a tricky bug/edge case; (3) any commit happened after the last test run, CI is not green yet, or behavior depends on an environment unavailable here (e.g., Windows PowerShell, Desktop Anki, Kioku).
 - **Honest verification boundaries**: Always separate what ran and passed here from untested environments, devices, or external integrations.
 <!-- /control-center:fragment -->
 
