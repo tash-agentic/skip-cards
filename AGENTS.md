@@ -34,8 +34,14 @@ An Anki add-on that allows you to skip cards you don't want to review at that mo
 - **"Never forget" trigger**: When the user asks to remember a rule permanently, invoke `.agents/skills/never-forget/SKILL.md` (never leave durable rules only in chat).
 - **Session handoff & on-demand resume**: Before ending/pausing a session, run `.agents/skills/session-handoff/SKILL.md` (write-ahead `.agents/HANDOFF.md` `<=120` lines). Do NOT auto-run `.agents/skills/session-resume/SKILL.md` on Turn 1 or session start; invoke it only when the user explicitly runs `/session-resume` or asks to resume/restore a prior session.
 <!-- /control-center:fragment -->
-<!-- control-center:fragment id="planning-and-ux" version="5" -->
+<!-- control-center:fragment id="planning-and-ux" version="6" -->
 - **Cloud startup network**: Keep Turbo mode enabled (or allowlist `pypi.org`, `files.pythonhosted.org`, `registry.npmjs.org`) so `.agents/environment.json` does not fail DNS resolution on fresh cloud VM cold starts.
+- **Build Launch Package** *(anytime handing off a plan, approved spec, session handoff, or copy-paste build prompt; skip on read-only Q&A or continuing edits in the same chat)*: Emit this 5-line block **outside and directly below** any fenced prompt block:
+  1. **Mode**: `/goal` (default for single-module or sequential tasks), 3-agent `/swarm` (only for disjoint file sets across decoupled modules, per `.agents/references/multi-agent-architecture.md`), or single standard turn (tiny 1-file tweaks).
+  2. **Environment**: Strictly `Cloud` by default; pick `Local` ONLY for multi-repo fleet commands (`cctl sync`/`onboard`/`audit`), Windows/PowerShell or desktop apps (Anki, Kioku, `iris-profile-switcher`), `~/.gemini/` config outside Git, or local devices/secrets unavailable in the cloud VM (for hybrid tasks, recommend `Cloud` first + short `Local` tail).
+  3. **Model / Reasoning**: Strictly one decisive pick (never slash-separated combined hedging between `High-Reasoning` and `Orchestrator`); follow any active global rule in `~/.gemini/AGENTS.md` when configured, otherwise pick one of `Fast/Low-Reasoning`, `High-Reasoning`, or `Orchestrator`.
+  4. **After Build**: `Run fresh-context /pr-audit` vs. `Skip extra audit (docs-only after green CI)`.
+  5. **Why**: 1-line plain-English rationale.
 <!-- /control-center:fragment -->
 - **Subagent context firewall**: Delegate broad exploration to read-only `researcher` subagents; run a fresh-context `verifier` before opening non-trivial PRs. Prefer lean CLIs (`gh`, `git`, `pytest`, `jq`) over heavy MCP servers.
 
