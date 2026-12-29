@@ -36,7 +36,8 @@ An Anki add-on that allows you to skip cards you don't want to review at that mo
 - **"Never forget" trigger**: When the user asks to remember a rule permanently, invoke `.agents/skills/never-forget/SKILL.md` (never leave durable rules only in chat).
 - **Session handoff & on-demand resume**: Before ending/pausing a session, run `.agents/skills/session-handoff/SKILL.md` (write-ahead `.agents/HANDOFF.md` `<=120` lines). Do NOT auto-run `.agents/skills/session-resume/SKILL.md` on Turn 1 or session start; invoke it only when the user explicitly runs `/session-resume` or asks to resume/restore a prior session.
 <!-- /control-center:fragment -->
-<!-- control-center:fragment id="planning-and-ux" version="10" -->
+<!-- control-center:fragment id="planning-and-ux" version="11" -->
+- **Task specs on disk (`docs/spec.md`)**: `/architect` writes active task specs to `docs/spec.md` (creating `docs/` if absent; never editing other files or git state). Copy-pasteable `/plan-audit` and builder handoff prompts link `docs/spec.md` by path instead of embedding the full spec inline. Never commit `docs/spec.md`.
 - **Cloud startup network**: Keep Turbo mode enabled (or allowlist `pypi.org`, `files.pythonhosted.org`, `registry.npmjs.org`) so `.agents/environment.json` does not fail DNS resolution on fresh cloud VM cold starts.
 - **Build Launch Package** *(anytime handing off a plan, approved spec, session handoff, or copy-paste build prompt; skip on read-only Q&A or continuing edits in the same chat)*: Emit this 5-line block **outside and directly below** any fenced prompt block:
   1. **Mode**: `/goal` (default for single-module or sequential tasks), 3-agent `/swarm` (only for disjoint file sets across decoupled modules, per `.agents/references/multi-agent-architecture.md`), or single standard turn (tiny 1-file tweaks).
